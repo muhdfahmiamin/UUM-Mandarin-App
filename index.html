@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UUM MANDARIN MODULE</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        :root { --chinese-red: #8f151d; --deep-red: #5d0b12; --gold: #f5cf75; --cream: #fff8e8; }
+        body { background: #fffaf1; }
+        .chinese-header { background: linear-gradient(110deg, #5d0b12 0%, #9d1720 55%, #721019 100%); border-bottom: 3px solid #d9ad54; }
+        .culture-hero {
+            position: relative; overflow: hidden; isolation: isolate;
+            background:
+                radial-gradient(circle at 80% 25%, rgba(245,207,117,.16) 0 2px, transparent 3px),
+                radial-gradient(circle at 85% 35%, rgba(245,207,117,.10) 0 90px, transparent 92px),
+                linear-gradient(120deg, #5d0b12 0%, #941720 58%, #6c0b13 100%);
+            background-size: 28px 28px, auto, auto;
+            border: 1px solid rgba(245,207,117,.45);
+            box-shadow: 0 18px 40px rgba(93,11,18,.16);
+        }
+
+        .culture-hero:before, .culture-hero:after {
+            content: ''; position: absolute; z-index: -1; border: 1px solid rgba(245,207,117,.23);
+            border-radius: 50%; width: 300px; height: 300px; right: -90px; top: -125px;
+        }
+        .culture-hero:after { width: 220px; height: 220px; right: -50px; top: -85px; }
+        .lantern { filter: drop-shadow(0 8px 12px rgba(0,0,0,.18)); animation: lanternFloat 4s ease-in-out infinite; }
+        .lantern:nth-child(2) { animation-delay: .7s; }
+        @keyframes lanternFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        .gold-line { height: 2px; background: linear-gradient(90deg, transparent, #d9ad54, transparent); }
+        .culture-card { border: 1px solid #f0dfbf; box-shadow: 0 5px 18px rgba(94,39,18,.045); }
+        .culture-card:hover { border-color: #d9ad54; transform: translateY(-2px); transition: .2s ease; }
+        .section-kicker { color: #9d1720; letter-spacing: .16em; }
+        @media (prefers-reduced-motion: reduce) { .lantern { animation: none; } }
+
+        /*main page*/
+        
+.landing-page {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* background main page*/
+    background-image: linear-gradient(135deg, rgba(101, 11, 18, 0.40), rgba(116, 13, 23, 0.45)), 
+                      url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #650b12; 
+    
+    color: #fff8e8;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+.landing-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #fff4d6;
+}
+.landing-title span { color: #ffdc75; }
+
+.culture-subtitle {
+    color: #ffdc75;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.landing-description {
+    max-width: 680px;
+    line-height: 1.8;
+    margin-top: 20px;
+    color: #ffebc0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.landing-button {
+    margin-top: 28px;
+    padding: 16px 30px;
+    border: 0;
+    border-radius: 12px;
+    background: #ffdc75;
+    color: #650b12;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 28px rgba(0,0,0,.22);
+}
+.landing-button:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 14px 32px rgba(0,0,0,.3); 
+}
+
+/* Muka Depan (tanglung) */
+.landing-lantern {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: lanternFloat 4s ease-in-out infinite;
+    z-index: 2;
+}
+.landing-lantern.left { left: 10%; }
+.landing-lantern.right { right: 10%; }
+
+@keyframes lanternFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.lantern-body {
+    width: 60px;
+    height: 75px;
+    border-radius: 45%;
+    border: 2px solid #f5cf75;
+    background: linear-gradient(to bottom, #e74c3c, #900c3f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Halaman utama -->
+
+<section id="landingPage" class="landing-page">
+    <!-- Tanglung Kiri -->
+    <div class="landing-lantern left">
+        <div class="w-1 h-10 bg-amber-300"></div>
+        <div class="lantern-body">
+            <span class="text-2xl text-amber-200 font-serif">福</span>
+        </div>
+        <div class="w-4 h-2 bg-amber-300 rounded-b"></div>
+    </div>
+
+    <!-- Tanglung Kanan -->
+    <div class="landing-lantern right">
+        <div class="w-1 h-10 bg-amber-300"></div>
+        <div class="lantern-body">
+            <span class="text-2xl text-amber-200 font-serif">春</span>
+        </div>
+        <div class="w-4 h-2 bg-amber-300 rounded-b"></div>
+    </div>
+
+    <div class="max-w-4xl text-center flex flex-col items-center relative z-10">
+        <!-- Ikon Naga & Subtitle -->
+        <div class="flex items-center gap-2 mb-2 text-amber-300 text-lg">
+            <i class="fa-solid fa-dragon text-2xl"></i>
+            <span class="culture-subtitle mb-0">MODUL BAHASA MANDARIN UUM</span>
+            <i class="fa-solid fa-dragon text-2xl scale-x-[-1]"></i>
+        </div>
+
+        <h1 class="landing-title">
+          
+            <span>Nǐ Hǎo UUM  </span>
+        </h1>
+        
+        <p class="landing-description">
+            Mulakan perjalanan anda mengenali kosa kata Mandarin, sebutan dan ton melalui pembelajaran yang mudah, menarik dan interaktif.
+        </p>
+
+        <button type="button" class="landing-button" onclick="startModule()">
+            <i class="fa-solid fa-book-open mr-2"></i> Mula Belajar
+        </button>
+
+        <div class="mt-8 text-amber-200/90 text-sm flex flex-wrap justify-center gap-6">
+            <span><i class="fa-solid fa-microphone mr-2 text-amber-300"></i>Pengecaman Suara</span>
+            <span><i class="fa-solid fa-language mr-2 text-amber-300"></i>Kosa kata Mandarin</span>
+            <span><i class="fa-solid fa-graduation-cap mr-2 text-amber-300"></i>Pembelajaran interaktif</span>
+        </div>
+    </div>
+</section>
+
+    <!-- Kandungan modul Mandarin -->
+    <div id="moduleApp" class="hidden">
+
+
+    <!-- Header / Navbar -->
+    <header class="chinese-header text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full border border-amber-300/70 bg-red-950/40 flex items-center justify-center text-3xl text-amber-200">文</div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide">UUM MANDARIN MODULE</h1>
+                    <p class="text-xs text-red-200">Modul Bahasa Mandarin I, II & III</p>
+                </div>
+            </div>
+            
+            <!-- Level Selector -->
+            <div class="flex space-x-2">
+                <button onclick="selectLevel(1)" id="btn-lvl1" class="px-4 py-2 rounded-lg font-medium transition bg-red-800 text-white hover:bg-red-600">Mandarin 1</button>
+                <button onclick="selectLevel(2)" id="btn-lvl2" class="px-4 py-2 rounded-lg font-medium transition bg-white text-red-700 shadow">Mandarin 2</button>
+                <button onclick="selectLevel(3)" id="btn-lvl3" class="px-4 py-2 rounded-lg font-medium transition bg-red-800 text-white hover:bg-red-600">Mandarin 3</button>
+            </div>
+        </div>
+    </header>
+
+
+
+    <!-- Dashboard Section -->
+    <section class="max-w-6xl mx-auto px-4 pt-6 w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="culture-card bg-white/95 p-4 rounded-xl flex items-center space-x-4">
+                <div class="p-3 bg-red-100 text-red-600 rounded-lg">
+                    <i class="fa-solid fa-book-bookmark text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Modul Semasa</p>
+                    <h3 id="dashLevelTitle" class="text-lg font-bold text-slate-800">Mandarin 2</h3>
+                </div>
+            </div>
+
+            <div class="culture-card bg-white/95 p-4 rounded-xl flex items-center space-x-4">
+                <div class="p-3 bg-amber-100 text-amber-800 rounded-lg">
+                    <i class="fa-solid fa-list-check text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Jumlah Kosa Kata</p>
+                    <h3 id="dashTotalWords" class="text-lg font-bold text-slate-800">0</h3>
+                </div>
+            </div>
+
+            <div class="culture-card bg-white/95 p-4 rounded-xl flex items-center space-x-4">
+                <div class="p-3 bg-orange-100 text-orange-700 rounded-lg">
+                    <i class="fa-solid fa-layer-group text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-medium">Jumlah Bab</p>
+                    <h3 id="dashTotalChapters" class="text-lg font-bold text-slate-800">0</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 md:grid-cols-4 gap-6">
+        
+        <!-- Sidebar Filter -->
+        <aside class="md:col-span-1 bg-white p-4 rounded-xl shadow-sm border border-slate-200 h-fit space-y-4">
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Carian Perkataan</label>
+                <div class="relative">
+                    <input type="text" id="searchInput" oninput="filterVocab()" placeholder="Cari Hanzi, Pinyin, BM..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-sm"></i>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">Pilih Bab / Tajuk</label>
+                <select id="chapterSelect" onchange="filterVocab()" class="w-full p-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-red-500 bg-white">
+                </select>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+                <div class="flex justify-between items-center text-sm text-slate-600">
+                    <span>Hasil Paparan:</span>
+                    <span id="vocabCount" class="font-bold text-red-600">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Vocabulary Cards Grid -->
+        <section id="vocabSection" class="md:col-span-3">
+            <div class="mb-4 flex items-end justify-between gap-3"><div><p class="section-kicker text-[10px] font-bold uppercase mb-1">Koleksi pembelajaran</p><h2 class="text-xl font-bold text-red-950">Kosa Kata Mandarin</h2><p class="text-xs text-slate-500 mt-1">Pilih bab dan teroka perkataan mengikut tahap anda.</p></div><span class="text-3xl text-amber-600" aria-hidden="true">如意</span></div>
+            <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            </div>
+            
+            <div id="emptyState" class="hidden text-center py-12 text-slate-400">
+                <i class="fa-regular fa-folder-open text-5xl mb-3"></i>
+                <p>Tiada kosa kata dijumpai.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Pengesanan Suara & Ton -->
+    <div id="speechModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full text-center space-y-4 shadow-xl">
+            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-2xl animate-pulse">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-800">Analisis Sebutan & Ton...</h3>
+            <p id="speechTarget" class="text-2xl font-bold text-red-600"></p>
+            <p id="speechResultText" class="text-sm text-slate-500">Mendengar suara anda...</p>
+            <button onclick="closeSpeechModal()" class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-medium text-sm transition">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#4f0a10] text-amber-100/70 text-center py-5 text-xs border-t-2 border-amber-500/70">
+        <p class="tracking-wide">文 · Aplikasi Prototype Modul Bahasa Mandarin UUM &copy; 2026 · Belajar bahasa, menghargai budaya</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    </div>
+
+    <script>
+        const vocabularyData = {
+            1: {
+                chapters: ["Semua Bab", 
+                            "Bab 1: Greeting (问候)", 
+                            "Bab 2: Occupation (职业)", 
+                            "Bab 3: Numbers (数字)", 
+                            "Bab 4: Date & Time (日期和时间)", 
+                            "Bab 5: Location (地点)", 
+                            "Bab 6: Activity (活动)"],
+                words: [
+                   // Bab 1
+                    { hanzi: "问候", pinyin: "wènhòu", malay: "bertanya khabar", chapter: 1 },
+                    { hanzi: "好", pinyin: "hǎo", malay: "baik; sihat; bagus / boleh / sangat; terlalu", chapter: 1 },
+                    { hanzi: "不", pinyin: "bù", malay: "bukan; tidak", chapter: 1 },
+                    { hanzi: "好久不见", pinyin: "hǎo jiǔ bú jiàn", malay: "sudah lama tidak berjumpa", chapter: 1 },
+                    { hanzi: "你好", pinyin: "Nǐ hǎo", malay: "Salam sejahtera / Hello", chapter: 1 },
+                    { hanzi: "你好吗？", pinyin: "Nǐ hǎo ma?", malay: "Apa khabar?", chapter: 1 },
+                    { hanzi: "很", pinyin: "hěn", malay: "sangat", chapter: 1 },
+                    { hanzi: "太", pinyin: "tài", malay: "terlalu", chapter: 1 },
+                    { hanzi: "谢谢", pinyin: "xièxie", malay: "terima kasih", chapter: 1 },
+                    { hanzi: "不客气", pinyin: "bú kèqi", malay: "sama-sama", chapter: 1 },
+                    { hanzi: "也", pinyin: "yě", malay: "juga", chapter: 1 },
+                    { hanzi: "早上", pinyin: "zǎoshang", malay: "pagi", chapter: 1 },
+                    { hanzi: "上午", pinyin: "shàngwǔ", malay: "pagi", chapter: 1 },
+                    { hanzi: "中午", pinyin: "zhōngwǔ", malay: "tengah hari", chapter: 1 },
+                    { hanzi: "下午", pinyin: "xiàwǔ", malay: "petang", chapter: 1 },
+                    { hanzi: "晚上", pinyin: "wǎnshang", malay: "malam", chapter: 1 },
+                    { hanzi: "叫", pinyin: "jiào", malay: "dipanggil; dinamai (diikuti dengan nama)", chapter: 1 },
+                    { hanzi: "名字", pinyin: "míngzi", malay: "nama", chapter: 1 },
+                    { hanzi: "姓", pinyin: "xìng", malay: "nama keluarga", chapter: 1 },
+                    { hanzi: "王", pinyin: "Wáng", malay: "Wang (nama keluarga)", chapter: 1 },
+                    { hanzi: "这", pinyin: "zhè", malay: "ini", chapter: 1 },
+                    { hanzi: "这儿", pinyin: "zhèr", malay: "sini", chapter: 1 },
+                    { hanzi: "这里", pinyin: "zhèlǐ", malay: "sini", chapter: 1 },
+                    { hanzi: "那", pinyin: "nà", malay: "itu", chapter: 1 },
+                    { hanzi: "那儿", pinyin: "nàr", malay: "sana", chapter: 1 },
+                    { hanzi: "那里", pinyin: "nàli", malay: "sana", chapter: 1 },
+                    { hanzi: "是", pinyin: "shì", malay: "ialah; ya", chapter: 1 },
+                    { hanzi: "不是", pinyin: "bú shì", malay: "bukan", chapter: 1 },
+                    { hanzi: "是不是", pinyin: "shì bú shì", malay: "adakah", chapter: 1 },
+                    { hanzi: "是。。。吗？", pinyin: "shì...ma?", malay: "adakah", chapter: 1 },
+                    { hanzi: "名片", pinyin: "míngpiàn", malay: "kad perniagaan", chapter: 1 },
+                    { hanzi: "认识", pinyin: "rènshi", malay: "kenal", chapter: 1 },
+                    { hanzi: "先生", pinyin: "xiānsheng", malay: "encik; tuan / suami", chapter: 1 },
+                    { hanzi: "太太", pinyin: "tàitai", malay: "isteri / puan", chapter: 1 },
+                    { hanzi: "小姐", pinyin: "xiǎojiě", malay: "cik", chapter: 1 },
+
+                    // 形容词 (Adjektif)
+                    { hanzi: "高兴", pinyin: "gāoxìng", malay: "gembira; bahagia", chapter: 1 },
+                    { hanzi: "漂亮", pinyin: "piàoliang", malay: "cantik; jelita; lawa", chapter: 1 },
+
+                    // 疑问词 (Kata Tanya)
+                    { hanzi: "谁", pinyin: "shéi", malay: "siapa", chapter: 1 },
+                    { hanzi: "什么", pinyin: "shénme", malay: "apa", chapter: 1 },
+
+                    // 助词 (Kata Bantu)
+                    { hanzi: "吗", pinyin: "ma", malay: "~kah (partikel soalan)", chapter: 1 },
+                    { hanzi: "呢", pinyin: "ne", malay: "pula (partikel soalan / penyata)", chapter: 1 },
+                    { hanzi: "的", pinyin: "de", malay: "punya (tanda atribut / penegasan)", chapter: 1 },
+
+                    // 代词 (Kata Ganti Nama)
+                    { hanzi: "我", pinyin: "wǒ", malay: "saya", chapter: 1 },
+                    { hanzi: "你", pinyin: "nǐ", malay: "anda; kamu; awak", chapter: 1 },
+                    { hanzi: "您", pinyin: "nín", malay: "anda; tuan; puan (sapaan hormat)", chapter: 1 },
+                    { hanzi: "他", pinyin: "tā", malay: "dia (lelaki)", chapter: 1 },
+                    { hanzi: "她", pinyin: "tā", malay: "dia (perempuan)", chapter: 1 },
+                    { hanzi: "我们", pinyin: "wǒmen", malay: "kami", chapter: 1 },
+                    { hanzi: "你们", pinyin: "nǐmen", malay: "anda semua; kamu semua", chapter: 1 },
+                    { hanzi: "他们", pinyin: "tāmen", malay: "mereka (lelaki)", chapter: 1 },
+                    { hanzi: "她们", pinyin: "tāmen", malay: "mereka (perempuan)", chapter: 1 },
+                    { hanzi: "大家", pinyin: "dàjiā", malay: "semua; sekalian", chapter: 1 },
+
+                    // Bab 2
+                    { hanzi: "职业", pinyin: "zhíyè", malay: "pekerjaan", chapter: 2 },
+                    { hanzi: "做", pinyin: "zuò", malay: "membuat; menghasilkan / mengerjakan", chapter: 2 },
+                    { hanzi: "工作", pinyin: "gōngzuò", malay: "kerja; tugas / bekerja", chapter: 2 },
+                    { hanzi: "读", pinyin: "dú", malay: "membaca", chapter: 2 },
+                    { hanzi: "书", pinyin: "shū", malay: "buku", chapter: 2 },
+                    { hanzi: "读书", pinyin: "dúshū", malay: "membaca buku / belajar", chapter: 2 },
+                    { hanzi: "学习", pinyin: "xuéxí", malay: "belajar", chapter: 2 },
+                    { hanzi: "开", pinyin: "kāi", malay: "memandu", chapter: 2 },
+                    { hanzi: "坐", pinyin: "zuò", malay: "duduk / naik (kenderaan)", chapter: 2 },
+                    { hanzi: "飞机", pinyin: "fēijī", malay: "kapal terbang", chapter: 2 },
+                    { hanzi: "的士", pinyin: "díshì", malay: "teksi", chapter: 2 },
+                    { hanzi: "出租车", pinyin: "chūzūchē", malay: "teksi", chapter: 2 },
+                    { hanzi: "的", pinyin: "de", malay: "punya (tanda atribut / penegasan)", chapter: 2 },
+                    { hanzi: "在", pinyin: "zài", malay: "di / sedang", chapter: 2 },
+                    { hanzi: "医院", pinyin: "yīyuàn", malay: "hospital", chapter: 2 },
+                    { hanzi: "再见", pinyin: "zàijiàn", malay: "jumpa lagi", chapter: 2 },
+                    { hanzi: "也是", pinyin: "yě shì", malay: "juga sama", chapter: 2 },
+                    { hanzi: "我也是", pinyin: "wǒ yě shì", malay: "saya juga sama", chapter: 2 },
+                    { hanzi: "学校", pinyin: "xuéxiào", malay: "sekolah", chapter: 2 },
+                    { hanzi: "会", pinyin: "huì", malay: "boleh; dapat; mampu / akan", chapter: 2 },
+                    { hanzi: "能", pinyin: "néng", malay: "boleh", chapter: 2 },
+                    { hanzi: "说话", pinyin: "shuōhuà", malay: "bercakap", chapter: 2 },
+                    { hanzi: "说", pinyin: "shuō", malay: "bercakap; berkata", chapter: 2 },
+                    { hanzi: "华语", pinyin: "Huáyǔ", malay: "Bahasa Mandarin", chapter: 2 },
+                    { hanzi: "汉语", pinyin: "Hànyǔ", malay: "Bahasa Mandarin", chapter: 2 },
+                    { hanzi: "和", pinyin: "hé", malay: "dan; dengan", chapter: 2 },
+                    { hanzi: "写", pinyin: "xiě", malay: "menulis", chapter: 2 },
+                    { hanzi: "字", pinyin: "zì", malay: "aksara; perkataan", chapter: 2 },
+                    { hanzi: "汉字", pinyin: "Hànzì", malay: "aksara Mandarin", chapter: 2 },
+
+                    // 身份 (Identiti / Identity)
+                    { hanzi: "老师", pinyin: "lǎoshī", malay: "cikgu; guru", chapter: 2 },
+                    { hanzi: "医生", pinyin: "yīshēng", malay: "doktor", chapter: 2 },
+                    { hanzi: "学生", pinyin: "xuésheng", malay: "pelajar; penuntut", chapter: 2 },
+                    { hanzi: "商人", pinyin: "shāngrén", malay: "peniaga", chapter: 2 },
+                    { hanzi: "经理", pinyin: "jīnglǐ", malay: "pengurus", chapter: 2 },
+                    { hanzi: "秘书", pinyin: "mìshū", malay: "setiausaha", chapter: 2 },
+                    { hanzi: "会计师", pinyin: "kuàijìshī", malay: "akauntan", chapter: 2 },
+                    { hanzi: "售货员", pinyin: "shòuhuòyuán", malay: "jurujual", chapter: 2 },
+                    { hanzi: "服务员", pinyin: "fúwùyuán", malay: "pelayan", chapter: 2 },
+
+                    // 称呼 (Panggilan / Appellation)
+                    { hanzi: "爷爷", pinyin: "yéye", malay: "datuk", chapter: 2 },
+                    { hanzi: "奶奶", pinyin: "nǎinai", malay: "nenek", chapter: 2 },
+                    { hanzi: "爸爸", pinyin: "bàba", malay: "bapa; ayah", chapter: 2 },
+                    { hanzi: "妈妈", pinyin: "māma", malay: "emak; ibu", chapter: 2 },
+                    { hanzi: "哥哥", pinyin: "gēge", malay: "abang", chapter: 2 },
+                    { hanzi: "姐姐", pinyin: "jiějie", malay: "kakak", chapter: 2 },
+                    { hanzi: "弟弟", pinyin: "dìdi", malay: "adik lelaki", chapter: 2 },
+                    { hanzi: "妹妹", pinyin: "mèimei", malay: "adik perempuan", chapter: 2 },
+                    { hanzi: "儿子", pinyin: "érzi", malay: "anak lelaki", chapter: 2 },
+                    { hanzi: "女儿", pinyin: "nǚ'ér", malay: "anak perempuan", chapter: 2 },
+                    { hanzi: "同学", pinyin: "tóngxué", malay: "rakan sekelas", chapter: 2 },
+                    { hanzi: "朋友", pinyin: "péngyou", malay: "kawan", chapter: 2 },
+
+                    // 疑问词 (Kata Tanya / Question Words)
+                    { hanzi: "哪", pinyin: "nǎ", malay: "(yang) mana", chapter: 2 },
+                    { hanzi: "哪儿", pinyin: "nǎr", malay: "(tempat) mana", chapter: 2 },
+                    { hanzi: "哪里", pinyin: "nǎli", malay: "(tempat) mana", chapter: 2 }, 
+
+                    // Bab 3 
+                    { hanzi: "数字", pinyin: "shùzì", malay: "angka", chapter: 3 },
+                    { hanzi: "今年", pinyin: "jīnnián", malay: "tahun ini", chapter: 3 },
+                    { hanzi: "明年", pinyin: "míngnián", malay: "tahun depan", chapter: 3 },
+                    { hanzi: "去年", pinyin: "qùnián", malay: "tahun lepas", chapter: 3 },
+                    { hanzi: "了", pinyin: "le", malay: "sudah (menunjukkan perubahan)", chapter: 3 },
+                    { hanzi: "手机", pinyin: "shǒujī", malay: "telefon bimbit", chapter: 3 },
+                    { hanzi: "号码", pinyin: "hàomǎ", malay: "nombor", chapter: 3 },
+                    { hanzi: "多", pinyin: "duō", malay: "banyak; ramai / berapa", chapter: 3 },
+                    { hanzi: "少", pinyin: "shǎo", malay: "sedikit; tidak banyak", chapter: 3 },
+                    { hanzi: "有", pinyin: "yǒu", malay: "mempunyai; ada / berada", chapter: 3 },
+                    { hanzi: "没", pinyin: "méi", malay: "tiada", chapter: 3 },
+                    { hanzi: "没有", pinyin: "méiyǒu", malay: "tiada", chapter: 3 },
+                    { hanzi: "还", pinyin: "hái", malay: "masih", chapter: 3 },
+                    { hanzi: "还没有", pinyin: "hái méiyǒu", malay: "masih belum", chapter: 3 },
+                    { hanzi: "有空", pinyin: "yǒu kòng", malay: "ada masa lapang", chapter: 3 },
+                    { hanzi: "打电话", pinyin: "dǎ diànhuà", malay: "menelefon", chapter: 3 },
+                    { hanzi: "给", pinyin: "gěi", malay: "memberi; menyerahkan", chapter: 3 },
+                    { hanzi: "好的", pinyin: "hǎo de", malay: "baiklah", chapter: 3 },
+                    { hanzi: "水果", pinyin: "shuǐguǒ", malay: "buah-buahan", chapter: 3 },
+                    { hanzi: "苹果", pinyin: "píngguǒ", malay: "epal", chapter: 3 },
+                    { hanzi: "有点", pinyin: "yǒudiǎn", malay: "sedikit", chapter: 3 },
+                    { hanzi: "小", pinyin: "xiǎo", malay: "kecil", chapter: 3 },
+                    { hanzi: "大", pinyin: "dà", malay: "besar", chapter: 3 },
+                    { hanzi: "男", pinyin: "nán", malay: "lelaki", chapter: 3 },
+                    { hanzi: "女", pinyin: "nǚ", malay: "perempuan", chapter: 3 },
+                    { hanzi: "钱", pinyin: "qián", malay: "wang; duit", chapter: 3 },
+                    { hanzi: "两", pinyin: "liǎng", malay: "dua", chapter: 3 },
+
+                    // 量词 (Penjodoh Bilangan / Measure Words)
+                    { hanzi: "本", pinyin: "běn", malay: "buah (buku)", chapter: 3 },
+                    { hanzi: "个", pinyin: "ge", malay: "orang; buah", chapter: 3 },
+                    { hanzi: "块", pinyin: "kuài", malay: "Yuan (unit RMB) / keping; bahagian", chapter: 3 },
+                    { hanzi: "令吉", pinyin: "lìngjí", malay: "Ringgit (mata wang Malaysia)", chapter: 3 },
+                    { hanzi: "岁", pinyin: "suì", malay: "tahun (umur)", chapter: 3 },
+                    { hanzi: "些 / 一些", pinyin: "xiē / yìxiē", malay: "beberapa", chapter: 3 },
+                    { hanzi: "家", pinyin: "jiā", malay: "buah (bangunan)", chapter: 3 },
+                    { hanzi: "杯", pinyin: "bēi", malay: "cawan; gelas", chapter: 3 },
+                    { hanzi: "件", pinyin: "jiàn", malay: "helai (pakaian)", chapter: 3 },
+                    { hanzi: "张", pinyin: "zhāng", malay: "buah (meja/kursi) / keping (kertas)", chapter: 3 },
+                    { hanzi: "只", pinyin: "zhī", malay: "ekor (kucing/anjing)", chapter: 3 },
+
+                    // 数目 (Angka / Nombor)
+                    { hanzi: "零", pinyin: "líng", malay: "sifar", chapter: 3 },
+                    { hanzi: "一", pinyin: "yī; yāo", malay: "satu", chapter: 3 },
+                    { hanzi: "二", pinyin: "èr", malay: "dua", chapter: 3 },
+                    { hanzi: "三", pinyin: "sān", malay: "tiga", chapter: 3 },
+                    { hanzi: "四", pinyin: "sì", malay: "empat", chapter: 3 },
+                    { hanzi: "五", pinyin: "wǔ", malay: "lima", chapter: 3 },
+                    { hanzi: "六", pinyin: "liù", malay: "enam", chapter: 3 },
+                    { hanzi: "七", pinyin: "qī", malay: "tujuh", chapter: 3 },
+                    { hanzi: "八", pinyin: "bā", malay: "lapan", chapter: 3 },
+                    { hanzi: "九", pinyin: "jiǔ", malay: "sembilan", chapter: 3 },
+                    { hanzi: "十", pinyin: "shí", malay: "sepuluh", chapter: 3 },
+
+                    // 疑问词 (Kata Tanya / Question Words)
+                    { hanzi: "几", pinyin: "jǐ", malay: "berapa", chapter: 3 },
+                    { hanzi: "多少", pinyin: "duōshao", malay: "berapa", chapter: 3 },
+                    { hanzi: "多大", pinyin: "duōdà", malay: "berapa (untuk umur)", chapter: 3 },
+                    { hanzi: "多少钱", pinyin: "duōshao qián", malay: "berapa (untuk harga sahaja)", chapter: 3 },
+
+                    // Bab 4 
+                    { hanzi: "日期", pinyin: "rìqī", malay: "tarikh", chapter: 4 },
+                    { hanzi: "时间", pinyin: "shíjiān", malay: "masa", chapter: 4 },
+                    { hanzi: "今天", pinyin: "jīntiān", malay: "hari ini", chapter: 4 },
+                    { hanzi: "明天", pinyin: "míngtiān", malay: "esok", chapter: 4 },
+                    { hanzi: "昨天", pinyin: "zuótiān", malay: "semalam; kelmarin", chapter: 4 },
+                    { hanzi: "年", pinyin: "nián", malay: "tahun", chapter: 4 },
+                    { hanzi: "月", pinyin: "yuè", malay: "bulan", chapter: 4 },
+                    { hanzi: "日", pinyin: "rì", malay: "hari; haribulan (tarikh)", chapter: 4 },
+                    { hanzi: "祝", pinyin: "zhù", malay: "doakan; ucap selamat", chapter: 4 },
+                    { hanzi: "生日", pinyin: "shēngrì", malay: "hari jadi", chapter: 4 },
+                    { hanzi: "快乐", pinyin: "kuàilè", malay: "gembira", chapter: 4 },
+                    { hanzi: "时候", pinyin: "shíhou", malay: "waktu", chapter: 4 },
+                    { hanzi: "来", pinyin: "lái", malay: "datang", chapter: 4 },
+                    { hanzi: "去", pinyin: "qù", malay: "pergi", chapter: 4 },
+                    { hanzi: "马来西亚", pinyin: "Mǎláixīyà", malay: "Malaysia", chapter: 4 },
+                    { hanzi: "中国", pinyin: "Zhōngguó", malay: "China", chapter: 4 },
+                    { hanzi: "北京", pinyin: "Běijīng", malay: "Beijing", chapter: 4 },
+                    { hanzi: "星期", pinyin: "xīngqī", malay: "minggu (hari)", chapter: 4 },
+                    { hanzi: "上", pinyin: "shàng", malay: "atas / yang lepas", chapter: 4 },
+                    { hanzi: "下", pinyin: "xià", malay: "bawah / turun / depan; nanti; yang akan datang", chapter: 4 },
+                    { hanzi: "要", pinyin: "yào", malay: "mahu; hendak / disuruh; diminta / harus / akan / perlu", chapter: 4 },
+                    { hanzi: "住", pinyin: "zhù", malay: "tinggal; mendiami", chapter: 4 },
+                    { hanzi: "现在", pinyin: "xiànzài", malay: "sekarang; kini", chapter: 4 },
+                    { hanzi: "回", pinyin: "huí", malay: "pulang; balik", chapter: 4 },
+                    { hanzi: "家", pinyin: "jiā", malay: "rumah; keluarga", chapter: 4 },
+                    { hanzi: "回来", pinyin: "huílái", malay: "balik sini", chapter: 4 },
+                    { hanzi: "回去", pinyin: "huíqù", malay: "balik sana", chapter: 4 },
+                    { hanzi: "前", pinyin: "qián", malay: "sebelum", chapter: 4 },
+                    { hanzi: "后", pinyin: "hòu", malay: "selepas", chapter: 4 },
+                    { hanzi: "下雨", pinyin: "xià yǔ", malay: "hujan turun", chapter: 4 },
+
+                    // 疑问词 (Kata Tanya / Question Words)
+                    { hanzi: "怎么", pinyin: "zěnme", malay: "bagaimana", chapter: 4 },
+                    { hanzi: "什么时候", pinyin: "shénme shíhou", malay: "bilakah", chapter: 4 },
+                    { hanzi: "星期几", pinyin: "xīngqījǐ", malay: "hari apa", chapter: 4 },
+
+                    // 星期 (Minggu / Week)
+                    { hanzi: "星期一", pinyin: "xīngqīyī", malay: "Isnin", chapter: 4 },
+                    { hanzi: "星期二", pinyin: "xīngqī'èr", malay: "Selasa", chapter: 4 },
+                    { hanzi: "星期三", pinyin: "xīngqīsān", malay: "Rabu", chapter: 4 },
+                    { hanzi: "星期四", pinyin: "xīngqīsì", malay: "Khamis", chapter: 4 },
+                    { hanzi: "星期五", pinyin: "xīngqīwǔ", malay: "Jumaat", chapter: 4 },
+                    { hanzi: "星期六", pinyin: "xīngqīliù", malay: "Sabtu", chapter: 4 },
+                    { hanzi: "星期日", pinyin: "xīngqīrì", malay: "Ahad", chapter: 4 },
+                    { hanzi: "星期天", pinyin: "xīngqītiān", malay: "Ahad", chapter: 4 },
+
+                    // 月份 (Bulan / Month)
+                    { hanzi: "一月", pinyin: "yī yuè", malay: "Januari", chapter: 4 },
+                    { hanzi: "二月", pinyin: "èr yuè", malay: "Februari", chapter: 4 },
+                    { hanzi: "三月", pinyin: "sān yuè", malay: "Mac", chapter: 4 },
+                    { hanzi: "四月", pinyin: "sì yuè", malay: "April", chapter: 4 },
+                    { hanzi: "五月", pinyin: "wǔ yuè", malay: "Mei", chapter: 4 },
+                    { hanzi: "六月", pinyin: "liù yuè", malay: "Jun", chapter: 4 },
+                    { hanzi: "七月", pinyin: "qī yuè", malay: "Julai", chapter: 4 },
+                    { hanzi: "八月", pinyin: "bā yuè", malay: "Ogos", chapter: 4 },
+                    { hanzi: "九月", pinyin: "jiǔ yuè", malay: "September", chapter: 4 },
+                    { hanzi: "十月", pinyin: "shí yuè", malay: "Oktober", chapter: 4 },
+                    { hanzi: "十一月", pinyin: "shíyī yuè", malay: "November", chapter: 4 },
+                    { hanzi: "十二月", pinyin: "shí'èr yuè", malay: "Disember", chapter: 4 },
+
+                    // 时间 (Waktu / Time)
+                    { hanzi: "点", pinyin: "diǎn", malay: "pukul", chapter: 4 },
+                    { hanzi: "分", pinyin: "fēn", malay: "minit (masa)", chapter: 4 },
+                    { hanzi: "分钟", pinyin: "fēnzhōng", malay: "minit (tempoh masa)", chapter: 4 },
+                    { hanzi: "小时", pinyin: "xiǎoshí", malay: "jam", chapter: 4 },
+                    { hanzi: "半", pinyin: "bàn", malay: "setengah", chapter: 4 },
+
+                    // 州属 (Negeri / State)
+                    { hanzi: "玻璃市", pinyin: "Bōlíshì", malay: "Perlis", chapter: 4 },
+                    { hanzi: "吉打", pinyin: "Jídǎ", malay: "Kedah", chapter: 4 },
+                    { hanzi: "槟城", pinyin: "Bīnchéng", malay: "Pulau Pinang", chapter: 4 },
+                    { hanzi: "霹雳", pinyin: "Pīlì", malay: "Perak", chapter: 4 },
+                    { hanzi: "雪兰莪", pinyin: "Xuělán'é", malay: "Selangor", chapter: 4 },
+                    { hanzi: "森美兰", pinyin: "Sēnměilán", malay: "Negeri Sembilan", chapter: 4 },
+                    { hanzi: "马六甲", pinyin: "Mǎliùjiǎ", malay: "Melaka", chapter: 4 },
+                    { hanzi: "柔佛", pinyin: "Róufó", malay: "Johor", chapter: 4 },
+                    { hanzi: "彭亨", pinyin: "Pénghéng", malay: "Pahang", chapter: 4 },
+                    { hanzi: "吉兰丹", pinyin: "Jílándān", malay: "Kelantan", chapter: 4 },
+                    { hanzi: "登嘉楼", pinyin: "Dēngjiālóu", malay: "Terengganu", chapter: 4 },
+                    { hanzi: "沙巴", pinyin: "Shābā", malay: "Sabah", chapter: 4 },
+                    { hanzi: "砂拉越", pinyin: "Shālāyuè", malay: "Sarawak", chapter: 4 },
+
+                    // 联邦直辖区 (Wilayah Persekutuan / Federal Territory)
+                    { hanzi: "吉隆坡", pinyin: "Jílóngpō", malay: "Kuala Lumpur", chapter: 4 },
+                    { hanzi: "布城", pinyin: "Bùchéng", malay: "Putrajaya", chapter: 4 },
+                    { hanzi: "纳闽", pinyin: "Nàmǐn", malay: "Labuan", chapter: 4 },
+
+                    // Bab 5 Glossary Utama (Berdasarkan imej pengesahan Bab 5 Mandarin 1)
+                    { hanzi: "地点", pinyin: "dìdiǎn", malay: "lokasi", chapter: 5 },
+                    { hanzi: "买", pinyin: "mǎi", malay: "beli", chapter: 5 },
+                    { hanzi: "东西", pinyin: "dōngxi", malay: "barang; benda", chapter: 5 },
+                    { hanzi: "衣服", pinyin: "yīfu", malay: "baju", chapter: 5 },
+                    { hanzi: "电脑", pinyin: "diànnǎo", malay: "komputer", chapter: 5 },
+                    { hanzi: "杯子", pinyin: "bēizi", malay: "cawan; gelas", chapter: 5 },
+                    { hanzi: "前面", pinyin: "qiánmiàn", malay: "depan", chapter: 5 },
+                    { hanzi: "后面", pinyin: "hòumiàn", malay: "belakang", chapter: 5 },
+                    { hanzi: "里", pinyin: "lǐ", malay: "dalam", chapter: 5 },
+                    { hanzi: "猫", pinyin: "māo", malay: "kucing", chapter: 5 },
+                    { hanzi: "小猫", pinyin: "xiǎo māo", malay: "anak kucing", chapter: 5 },
+                    { hanzi: "狗", pinyin: "gǒu", malay: "anjing", chapter: 5 },
+                    { hanzi: "小狗", pinyin: "xiǎo gǒu", malay: "anak anjing", chapter: 5 },
+                    { hanzi: "桌子", pinyin: "zhuōzi", malay: "meja", chapter: 5 },
+                    { hanzi: "椅子", pinyin: "yǐzi", malay: "kerusi", chapter: 5 },
+                    { hanzi: "上面", pinyin: "shàngmiàn", malay: "atas", chapter: 5 },
+                    { hanzi: "下面", pinyin: "xiàmiàn", malay: "bawah", chapter: 5 },
+                    { hanzi: "看见", pinyin: "kànjiàn", malay: "nampak; melihat", chapter: 5 },
+                    { hanzi: "睡觉", pinyin: "shuìjiào", malay: "tidur", chapter: 5 },
+                    { hanzi: "可爱", pinyin: "kě'ài", malay: "comel", chapter: 5 },
+
+                    // 专名 (Nama Khas / Proper Noun)
+                    { hanzi: "樟仑", pinyin: "Zhānglún", malay: "Changlun", chapter: 5 },
+                    { hanzi: "吉隆坡", pinyin: "Jílóngpō", malay: "Kuala Lumpur", chapter: 5 },
+                    { hanzi: "娘惹餐馆", pinyin: "Niángrě Cānguǎn", malay: "Restoran Nyonya", chapter: 5 },
+                    { hanzi: "国油公司", pinyin: "Guóyóu Gōngsī", malay: "Syarikat Petronas", chapter: 5 },
+                    { hanzi: "马来西亚北方大学", pinyin: "Mǎláixīyà Běifāng Dàxué", malay: "Universiti Utara Malaysia (UUM)", chapter: 5 },
+                    { hanzi: "马来西亚航空公司（马航）", pinyin: "Mǎláixīyà Hángkōng Gōngsī (Mǎháng)", malay: "Syarikat Sistem Penerbangan Malaysia Berhad (MAS)", chapter: 5 },
+                    { hanzi: "亚洲航空公司（亚航）", pinyin: "Yàzhōu Hángkōng Gōngsī (Yàháng)", malay: "Airasia Airline", chapter: 5 },
+
+                    // 地点 (Tempat / Place)
+                    { hanzi: "火车站", pinyin: "huǒchēzhàn", malay: "stesen kereta api", chapter: 5 },
+                    { hanzi: "饭馆", pinyin: "fànguǎn", malay: "restoran", chapter: 5 },
+                    { hanzi: "餐馆", pinyin: "cānguǎn", malay: "restoran", chapter: 5 },
+                    { hanzi: "商店", pinyin: "shāngdiàn", malay: "kedai", chapter: 5 },
+                    { hanzi: "医院", pinyin: "yīyuàn", malay: "hospital", chapter: 5 },
+                    { hanzi: "学校", pinyin: "xuéxiào", malay: "sekolah", chapter: 5 },
+                    { hanzi: "书店", pinyin: "shūdiàn", malay: "kedai buku", chapter: 5 },
+                    { hanzi: "巴刹", pinyin: "bāshā", malay: "pasar", chapter: 5 },
+                    { hanzi: "电影院", pinyin: "diànyǐngyuàn", malay: "cinema", chapter: 5 },
+                    { hanzi: "清真寺", pinyin: "qīngzhēnsì", malay: "masjid", chapter: 5 },
+                    { hanzi: "祈祷室", pinyin: "qídǎoshì", malay: "surau", chapter: 5 },
+
+                    // Bab 6 (Berdasarkan imej pengesahan Bab 6 Mandarin 1)[cite: 43, 44, 45, 46]
+                    { hanzi: "活动", pinyin: "huódòng", malay: "aktiviti", chapter: 6 },
+                    { hanzi: "喂", pinyin: "wéi", malay: "helo", chapter: 6 },
+                    { hanzi: "对不起", pinyin: "duìbuqǐ", malay: "maafkan saya", chapter: 6 },
+                    { hanzi: "没关系", pinyin: "méi guānxi", malay: "tak jadi hal; tak apa", chapter: 6 },
+                    { hanzi: "听", pinyin: "tīng", malay: "mendengar", chapter: 6 },
+                    { hanzi: "听见", pinyin: "tīngjiàn", malay: "dengar", chapter: 6 },
+                    { hanzi: "事情", pinyin: "shìqing", malay: "hal; perkara; urusan", chapter: 6 },
+                    { hanzi: "想", pinyin: "xiǎng", malay: "bercadang; ingin / berfikir / rindu", chapter: 6 },
+                    { hanzi: "请", pinyin: "qǐng", malay: "sila; minta; jemput / belanja", chapter: 6 },
+                    { hanzi: "吃", pinyin: "chī", malay: "makan", chapter: 6 },
+                    { hanzi: "吃饭", pinyin: "chī fàn", malay: "makan (makanan)", chapter: 6 },
+                    { hanzi: "米饭", pinyin: "mǐfàn", malay: "nasi", chapter: 6 },
+                    { hanzi: "喝", pinyin: "hē", malay: "minum", chapter: 6 },
+                    { hanzi: "水", pinyin: "shuǐ", malay: "air", chapter: 6 },
+                    { hanzi: "茶", pinyin: "chá", malay: "teh", chapter: 6 },
+                    { hanzi: "菜", pinyin: "cài", malay: "sayur / lauk", chapter: 6 },
+                    { hanzi: "中国菜", pinyin: "Zhōngguó cài", malay: "makanan Cina", chapter: 6 },
+                    { hanzi: "好哇", pinyin: "hǎo wa", malay: "baiklah", chapter: 6 },
+                    { hanzi: "人", pinyin: "rén", malay: "orang; manusia", chapter: 6 },
+                    { hanzi: "家人", pinyin: "jiārén", malay: "ahli keluarga", chapter: 6 },
+                    { hanzi: "都", pinyin: "dōu", malay: "semua", chapter: 6 },
+                    { hanzi: "爱", pinyin: "ài", malay: "cinta; kasih; sayang / suka", chapter: 6 },
+                    { hanzi: "爱好", pinyin: "àihào", malay: "hobi", chapter: 6 },
+                    { hanzi: "。。。的时候", pinyin: "... de shíhou", malay: "semasa; apabila", chapter: 6 },
+                    { hanzi: "喜欢", pinyin: "xǐhuan", malay: "suka", chapter: 6 },
+                    { hanzi: "看", pinyin: "kàn", malay: "melihat; memandang / membaca", chapter: 6 },
+                    { hanzi: "电影", pinyin: "diànyǐng", malay: "wayang; filem", chapter: 6 },
+                    { hanzi: "电视", pinyin: "diànshì", malay: "televisyen", chapter: 6 },
+                    { hanzi: "天气", pinyin: "tiānqì", malay: "cuaca", chapter: 6 },
+                    { hanzi: "热", pinyin: "rè", malay: "panas; suhu tinggi", chapter: 6 },
+                    { hanzi: "冷", pinyin: "lěng", malay: "sejuk", chapter: 6 },
+                    { hanzi: "怎么样", pinyin: "zěnmeyàng", malay: "bagaimana (keadaan)", chapter: 6 },
+                    { hanzi: "唱歌", pinyin: "chàng gē", malay: "menyanyi", chapter: 6 },
+                    { hanzi: "听歌", pinyin: "tīng gē", malay: "mendengar lagu", chapter: 6 },
+                    { hanzi: "听音乐", pinyin: "tīng yīnyuè", malay: "mendengar muzik", chapter: 6 },
+                    { hanzi: "游泳", pinyin: "yóuyǒng", malay: "berenang", chapter: 6 },
+                    { hanzi: "跑步", pinyin: "pǎobù", malay: "berjoging", chapter: 6 },
+                    { hanzi: "拍照", pinyin: "pāizhào", malay: "mengambil gambar", chapter: 6 },
+                    { hanzi: "看电影", pinyin: "kàn diànyǐng", malay: "menonton wayang gambar", chapter: 6 },
+                    { hanzi: "看电视", pinyin: "kàn diànshì", malay: "menonton televisyen", chapter: 6 },
+                    { hanzi: "踢足球", pinyin: "tī zúqiú", malay: "bermain bola sepak", chapter: 6 },
+                    { hanzi: "打羽毛球", pinyin: "dǎ yǔmáoqiú", malay: "bermain badminton", chapter: 6 },
+                    { hanzi: "打乒乓球", pinyin: "dǎ pīngpāngqiú", malay: "bermain ping pong", chapter: 6 }
+                            ]
+            },
+            2: {
+                chapters: [
+                    "Semua Bab", 
+                    "Bab 1: Apology (道歉)", 
+                    "Bab 2: Gratitude & Warna (感谢/颜色)", 
+                    "Bab 3: Study & Office (学习)", 
+                    "Bab 4: Appointment & Activity (预约/活动)",
+                    "Bab 5: Sick & Illness (生病/病痛)",
+                    "Bab 6: Ask Directions & Direction (问路/方向)"
+                ],
+                words: [
+                    // Bab 1
+                    { hanzi: "道歉", pinyin: "dàoqiàn", malay: "meminta maaf", chapter: 1 },
+                    { hanzi: "过来", pinyin: "guòlái", malay: "mari sini", chapter: 1 },
+                    { hanzi: "请问", pinyin: "qǐngwèn", malay: "tumpang tanya", chapter: 1 },
+                    { hanzi: "点", pinyin: "diǎn", malay: "memesan", chapter: 1 },
+                    { hanzi: "拿", pinyin: "ná", malay: "ambil", chapter: 1 },
+                    { hanzi: "错", pinyin: "cuò", malay: "salah", chapter: 1 },
+                    { hanzi: "换", pinyin: "huàn", malay: "tukar", chapter: 1 },
+                    { hanzi: "一下", pinyin: "yíxià", malay: "sebentar; sekejap", chapter: 1 },
+                    { hanzi: "开会", pinyin: "kāihuì", malay: "bermesyuarat", chapter: 1 },
+                    { hanzi: "但是", pinyin: "dànshì", malay: "tetapi", chapter: 1 },
+                    { hanzi: "才", pinyin: "cái", malay: "hanya / kemudian", chapter: 1 },
+                    { hanzi: "到", pinyin: "dào", malay: "sampai; tiba", chapter: 1 },
+                    { hanzi: "公司", pinyin: "gōngsī", malay: "syarikat", chapter: 1 },
+                    { hanzi: "问", pinyin: "wèn", malay: "bertanya", chapter: 1 },
+                    { hanzi: "为什么", pinyin: "wèi shénme", malay: "mengapa", chapter: 1 },
+                    { hanzi: "迟到", pinyin: "chídào", malay: "datang lewat", chapter: 1 },
+                    { hanzi: "觉得", pinyin: "juéde", malay: "berpendapat", chapter: 1 },
+                    { hanzi: "不好意思", pinyin: "bù hǎo yìsi", malay: "rasa segan / maafkan saya", chapter: 1 },
+                    { hanzi: "对", pinyin: "duì", malay: "betul / terhadap", chapter: 1 },
+                    { hanzi: "因为", pinyin: "yīnwèi", malay: "kerana", chapter: 1 },
+                    { hanzi: "问题", pinyin: "wèntí", malay: "soalan / masalah", chapter: 1 },
+                    { hanzi: "所以", pinyin: "suǒyǐ", malay: "jadi; maka", chapter: 1 },
+                    { hanzi: "希望", pinyin: "xīwàng", malay: "berharap", chapter: 1 },
+                    { hanzi: "原谅", pinyin: "yuánliàng", malay: "maafkan", chapter: 1 },
+                    { hanzi: "意思", pinyin: "yìsi", malay: "erti; maksud (Additional)", chapter: 1 },
+                    { hanzi: "有意思", pinyin: "yǒu yìsi", malay: "menarik (Additional)", chapter: 1 },
+
+                    // Bab 2
+                    { hanzi: "感谢", pinyin: "gǎnxiè", malay: "berterima kasih", chapter: 2 },
+                    { hanzi: "找", pinyin: "zhǎo", malay: "mencari", chapter: 2 },
+                    { hanzi: "交", pinyin: "jiāo", malay: "menghantar", chapter: 2 },
+                    { hanzi: "报告", pinyin: "bàogào", malay: "laporan", chapter: 2 },
+                    { hanzi: "最近", pinyin: "zuìjìn", malay: "kebelakangan ini", chapter: 2 },
+                    { hanzi: "可以", pinyin: "kěyǐ", malay: "boleh; mampu", chapter: 2 },
+                    { hanzi: "帮助", pinyin: "bāngzhù", malay: "membantu / bantuan", chapter: 2 },
+                    { hanzi: "帮", pinyin: "bāng", malay: "membantu", chapter: 2 },
+                    { hanzi: "带", pinyin: "dài", malay: "membawa", chapter: 2 },
+                    { hanzi: "介绍", pinyin: "jièshào", malay: "memperkenalkan", chapter: 2 },
+                    { hanzi: "家", pinyin: "jiā", malay: "keluarga; rumah", chapter: 2 },
+                    { hanzi: "地方", pinyin: "dìfang", malay: "tempat", chapter: 2 },
+                    { hanzi: "安排", pinyin: "ānpái", malay: "mengaturkan", chapter: 2 },
+                    { hanzi: "满意", pinyin: "mǎnyì", malay: "berpuas hati", chapter: 2 },
+                    { hanzi: "打算", pinyin: "dǎsuàn", malay: "bercadang", chapter: 2 },
+                    { hanzi: "件", pinyin: "jiàn", malay: "helai (baju)", chapter: 2 },
+                    { hanzi: "红色", pinyin: "hóngsè", malay: "warna merah", chapter: 2 },
+                    { hanzi: "白色", pinyin: "báisè", malay: "warna putih", chapter: 2 },
+                    { hanzi: "黑色", pinyin: "hēisè", malay: "warna hitam", chapter: 2 },
+                    { hanzi: "蓝色", pinyin: "lánsè", malay: "warna biru", chapter: 2 },
+                    { hanzi: "黄色", pinyin: "huángsè", malay: "warna kuning", chapter: 2 },
+                    { hanzi: "绿色", pinyin: "lǜsè", malay: "warna hijau", chapter: 2 },
+                    { hanzi: "橙色", pinyin: "chéngsè", malay: "warna jingga", chapter: 2 },
+                    { hanzi: "紫色", pinyin: "zǐsè", malay: "warna ungu", chapter: 2 },
+                    { hanzi: "灰色", pinyin: "huīsè", malay: "warna kelabu", chapter: 2 },
+                    { hanzi: "褐色", pinyin: "hèsè", malay: "warna coklat", chapter: 2 },
+                    { hanzi: "粉红色", pinyin: "fěnhóngsè", malay: "warna merah jambu", chapter: 2 },
+
+                    // Bab 3
+                    { hanzi: "学习", pinyin: "xuéxí", malay: "belajar", chapter: 3 },
+                    { hanzi: "市场营销", pinyin: "shìchǎng yíngxiāo", malay: "Pemasaran", chapter: 3 },
+                    { hanzi: "市场营销部", pinyin: "shìchǎng yíngxiāo bù", malay: "Bahagian Pemasaran", chapter: 3 },
+                    { hanzi: "新", pinyin: "xīn", malay: "baru", chapter: 3 },
+                    { hanzi: "员工", pinyin: "yuángōng", malay: "kakitangan", chapter: 3 },
+                    { hanzi: "欢迎", pinyin: "huānyíng", malay: "selamat datang", chapter: 3 },
+                    { hanzi: "加入", pinyin: "jiārù", malay: "menyertai", chapter: 3 },
+                    { hanzi: "客户", pinyin: "kèhù", malay: "pelanggan", chapter: 3 },
+                    { hanzi: "资料", pinyin: "zīliào", malay: "maklumat", chapter: 3 },
+                    { hanzi: "努力", pinyin: "nǔlì", malay: "rajin; berusaha", chapter: 3 },
+                    { hanzi: "如果", pinyin: "rúguǒ", malay: "jika", chapter: 3 },
+                    { hanzi: "会计系", pinyin: "kuàijì xì", malay: "Jabatan Perakaunan", chapter: 3 },
+                    { hanzi: "专心", pinyin: "zhuānxīn", malay: "menumpukan perhatian", chapter: 3 },
+                    { hanzi: "上课", pinyin: "shàngkè", malay: "menghadiri kuliah", chapter: 3 },
+                    { hanzi: "下课", pinyin: "xiàkè", malay: "habis kuliah", chapter: 3 },
+                    { hanzi: "每", pinyin: "měi", malay: "setiap", chapter: 3 },
+                    { hanzi: "一起", pinyin: "yīqǐ", malay: "bersama-sama", chapter: 3 },
+                    { hanzi: "图书馆", pinyin: "túshūguǎn", malay: "perpustakaan", chapter: 3 },
+                    { hanzi: "讨论", pinyin: "tǎolùn", malay: "bincang", chapter: 3 },
+                    { hanzi: "作业", pinyin: "zuòyè", malay: "kerja rumah; tugasan", chapter: 3 },
+                    { hanzi: "懂", pinyin: "dǒng", malay: "faham; mengerti", chapter: 3 },
+                    { hanzi: "就", pinyin: "jiù", malay: "menyatakan pasti", chapter: 3 },
+                    { hanzi: "次", pinyin: "cì", malay: "kali", chapter: 3 },
+                    { hanzi: "考试", pinyin: "kǎoshì", malay: "peperiksaan; ujian", chapter: 3 },
+                    { hanzi: "回答", pinyin: "huídá", malay: "menjawab", chapter: 3 },
+                    { hanzi: "得", pinyin: "de", malay: "tanda pelengkap", chapter: 3 },
+
+                    // Bab 4
+                    { hanzi: "预约", pinyin: "yùyuē", malay: "membuat janji temu / janji temu", chapter: 4 },
+                    { hanzi: "计划书", pinyin: "jìhuàshū", malay: "kertas cadangan", chapter: 4 },
+                    { hanzi: "准备", pinyin: "zhǔnbèi", malay: "bersedia", chapter: 4 },
+                    { hanzi: "多长时间", pinyin: "duō cháng shíjiān", malay: "berapa lama", chapter: 4 },
+                    { hanzi: "打电话", pinyin: "dǎ diànhuà", malay: "mencali / menelefon", chapter: 4 },
+                    { hanzi: "第五", pinyin: "dì wǔ", malay: "kelima", chapter: 4 },
+                    { hanzi: "学期", pinyin: "xuéqī", malay: "semester", chapter: 4 },
+                    { hanzi: "忙", pinyin: "máng", malay: "sibuk", chapter: 4 },
+                    { hanzi: "着", pinyin: "zhe", malay: "menunjukkan perbuatan berterusan", chapter: 4 },
+                    { hanzi: "论文", pinyin: "lùnwén", malay: "tesis", chapter: 4 },
+                    { hanzi: "约", pinyin: "yuē", malay: "mengajak", chapter: 4 },
+                    { hanzi: "告诉", pinyin: "gàosu", malay: "memberitahu", chapter: 4 },
+                    { hanzi: "见面", pinyin: "jiànmiàn", malay: "bertemu; berjumpa", chapter: 4 },
+                    { hanzi: "约会", pinyin: "yuēhuì", malay: "janji temu (dating)", chapter: 4 },
+                    { hanzi: "唱歌", pinyin: "chàng gē", malay: "menyanyi", chapter: 4 },
+                    { hanzi: "购物", pinyin: "gòuwù", malay: "membeli-belah", chapter: 4 },
+                    { hanzi: "上网", pinyin: "shàngwǎng", malay: "melayari internet", chapter: 4 },
+                    { hanzi: "游泳", pinyin: "yóuyǒng", malay: "berenang", chapter: 4 },
+                    { hanzi: "旅游", pinyin: "lǚyóu", malay: "melancong", chapter: 4 },
+                    { hanzi: "跳舞", pinyin: "tiàowǔ", malay: "menari", chapter: 4 },
+                    { hanzi: "跳绳", pinyin: "tiàoshéng", malay: "lompat tali", chapter: 4 },
+                    { hanzi: "跑步", pinyin: "pǎobù", malay: "berlari", chapter: 4 },
+                    { hanzi: "看电影", pinyin: "kàn diànyǐng", malay: "menonton wayang", chapter: 4 },
+                    { hanzi: "打篮球", pinyin: "dǎ lánqiú", malay: "bermain bola keranjang", chapter: 4 },
+                    { hanzi: "打排球", pinyin: "dǎ páiqiú", malay: "bermain bola tampar", chapter: 4 },
+                    { hanzi: "打网球", pinyin: "dǎ wǎngqiú", malay: "bermain bola tenis", chapter: 4 },
+                    { hanzi: "踢足球", pinyin: "tī zúqiú", malay: "bermain bola sepak", chapter: 4 },
+                    { hanzi: "打羽毛球", pinyin: "dǎ yǔmáoqiú", malay: "bermain badminton", chapter: 4 },
+                    { hanzi: "骑自行车", pinyin: "qí zìxíngchē", malay: "mengayuh basikal", chapter: 4 },
+
+                    // Bab 5
+                    { hanzi: "生病", pinyin: "shēngbìng", malay: "jatuh sakit", chapter: 5 },
+                    { hanzi: "从", pinyin: "cóng", malay: "dari", chapter: 5 },
+                    { hanzi: "开始", pinyin: "kāishǐ", malay: "bermula", chapter: 5 },
+                    { hanzi: "身体", pinyin: "shēntǐ", malay: "badan", chapter: 5 },
+                    { hanzi: "不舒服", pinyin: "bù shūfu", malay: "tidak sihat; tidak selesa", chapter: 5 },
+                    { hanzi: "检查", pinyin: "jiǎnchá", malay: "memeriksa", chapter: 5 },
+                    { hanzi: "还", pinyin: "hái", malay: "masih / tambahan pula", chapter: 5 },
+                    { hanzi: "药", pinyin: "yào", malay: "ubat", chapter: 5 },
+                    { hanzi: "病假", pinyin: "bìngjià", malay: "cuti sakit", chapter: 5 },
+                    { hanzi: "记得", pinyin: "jìde", malay: "ingat", chapter: 5 },
+                    { hanzi: "休息", pinyin: "xiūxi", malay: "berehat", chapter: 5 },
+                    { hanzi: "已经", pinyin: "yǐjīng", malay: "sudah; telah", chapter: 5 },
+                    { hanzi: "康复", pinyin: "kāngfù", malay: "sembuh", chapter: 5 },
+                    { hanzi: "住院", pinyin: "rùyuàn", malay: "masuk wad", chapter: 5 },
+                    { hanzi: "请假", pinyin: "qǐngjià", malay: "memohon cuti", chapter: 5 },
+                    { hanzi: "照顾", pinyin: "zhàogù", malay: "menjaga", chapter: 5 },
+                    { hanzi: "出院", pinyin: "chūyuàn", malay: "keluar wad", chapter: 5 },
+                    { hanzi: "医药保险", pinyin: "yīyào bǎoxiǎn", malay: "insurans perubatan", chapter: 5 },
+                    { hanzi: "不用", pinyin: "búyòng", malay: "tidak perlu", chapter: 5 },
+                    { hanzi: "付", pinyin: "fù", malay: "membayar", chapter: 5 },
+                    { hanzi: "发烧", pinyin: "fāshāo", malay: "demam", chapter: 5 },
+                    { hanzi: "感冒", pinyin: "gǎnmào", malay: "selesema", chapter: 5 },
+                    { hanzi: "咳嗽", pinyin: "késou", malay: "batuk", chapter: 5 },
+                    { hanzi: "呕吐", pinyin: "ǒutù", malay: "muntah", chapter: 5 },
+                    { hanzi: "头晕", pinyin: "tóu yūn", malay: "pening kepala", chapter: 5 },
+                    { hanzi: "头疼/头痛", pinyin: "tóu téng/ tóu tòng", malay: "sakit kepala", chapter: 5 },
+                    { hanzi: "胃疼/胃痛", pinyin: "wèi téng/ wèi tòng", malay: "gastrik", chapter: 5 },
+                    { hanzi: "牙疼/牙痛", pinyin: "yá téng/ yá tòng", malay: "sakit gigi", chapter: 5 },
+                    { hanzi: "喉咙疼/喉咙痛", pinyin: "hóulóng téng/ hóulóng tòng", malay: "sakit tekak", chapter: 5 },
+                    { hanzi: "肚子疼/肚子痛", pinyin: "dùzi téng/ dùzi tòng", malay: "sakit perut", chapter: 5 },
+                    { hanzi: "泻肚子", pinyin: "xiè dùzi", malay: "cirit-birit", chapter: 5 },
+
+                    // Bab 6 
+                    { hanzi: "问路", pinyin: "wènlù", malay: "bertanya jalan", chapter: 6 },
+                    { hanzi: "提款机", pinyin: "tíkuǎnjī", malay: "mesin ATM", chapter: 6 },
+                    { hanzi: "提款", pinyin: "tíkuǎn", malay: "pengeluaran (tunai)", chapter: 6 },
+                    { hanzi: "楼", pinyin: "lóu", malay: "tingkat", chapter: 6 },
+                    { hanzi: "附近", pinyin: "fùjìn", malay: "berhampiran", chapter: 6 },
+                    { hanzi: "知道", pinyin: "zhīdào", malay: "tahu", chapter: 6 },
+                    { hanzi: "向", pinyin: "xiàng", malay: "ke arah", chapter: 6 },
+                    { hanzi: "走", pinyin: "zǒu", malay: "berjalan kaki; bertolak; pergi", chapter: 6 },
+                    { hanzi: "十字路口", pinyin: "shízì lùkǒu", malay: "simpang empat", chapter: 6 },
+                    { hanzi: "左转", pinyin: "zuǒ zhuǎn", malay: "belok kiri", chapter: 6 },
+                    { hanzi: "右转", pinyin: "yòu zhuǎn", malay: "belok kanan", chapter: 6 },
+                    { hanzi: "然后", pinyin: "ránhòu", malay: "kemudian", chapter: 6 },
+                    { hanzi: "办公室", pinyin: "bàngōngshì", malay: "pejabat", chapter: 6 },
+                    { hanzi: "电梯", pinyin: "diàntī", malay: "lif", chapter: 6 },
+                    { hanzi: "好像", pinyin: "hǎoxiàng", malay: "seolah-olah", chapter: 6 },
+                    { hanzi: "洗手间", pinyin: "xǐshǒujiān", malay: "bilik air", chapter: 6 },
+                    { hanzi: "找到", pinyin: "zhǎodào", malay: "menjumpai", chapter: 6 },
+                    { hanzi: "原来", pinyin: "yuánlái", malay: "rupa-rupanya", chapter: 6 },
+                    // Senarai Arah (Fāngxiàng)
+                    { hanzi: "左边", pinyin: "zuǒbian", malay: "sebelah kiri", chapter: 6 },
+                    { hanzi: "右边", pinyin: "yòubian", malay: "sebelah kanan", chapter: 6 },
+                    { hanzi: "旁边", pinyin: "pángbiān", malay: "di sebelah", chapter: 6 },
+                    { hanzi: "前面", pinyin: "qiánmiàn", malay: "bahagian depan", chapter: 6 },
+                    { hanzi: "后面", pinyin: "hòumiàn", malay: "bahagian belakang", chapter: 6 },
+                    { hanzi: "里面", pinyin: "lǐmiàn", malay: "bahagian dalam", chapter: 6 },
+                    { hanzi: "外面", pinyin: "wàimiàn", malay: "bahagian luar", chapter: 6 },
+                    { hanzi: "上面", pinyin: "shàngmiàn", malay: "bahagian atas", chapter: 6 },
+                    { hanzi: "下面", pinyin: "xiàmiàn", malay: "bahagian bawah", chapter: 6 }
+                ]
+            },
+            3: {
+                chapters: ["Semua Bab", 
+                            "Bab 1: Festival (节日)", 
+                            "Bab 2: Interview (面试)", 
+                            "Bab 3: Phone Call (打电话)",
+                            "Bab 4: Dining (用餐)",
+                            "Bab 5: Shopping (购物)",
+                            "Bab 6: Hotel Service (酒店柜台服务)"],
+                words: [
+                    // Bab 1 
+                    { hanzi: "新年", pinyin: "Xīnnián", malay: "Tahun Baru", chapter: 1 },
+                    { hanzi: "农历新年", pinyin: "Nónglì Xīnnián", malay: "Tahun Baru Cina", chapter: 1 },
+                    { hanzi: "元宵节", pinyin: "Yuánxiāojié", malay: "Chap Goh Meh", chapter: 1 },
+                    { hanzi: "清明节", pinyin: "Qīngmíngjié", malay: "Hari Cheng Beng", chapter: 1 },
+                    { hanzi: "卫塞节", pinyin: "Wèisàijié", malay: "Hari Wesak", chapter: 1 },
+                    { hanzi: "端午节", pinyin: "Duānwǔjié", malay: "Perayaan Perahu Naga", chapter: 1 },
+                    { hanzi: "中元节", pinyin: "Zhōngyuánjié", malay: "Hari Hantu", chapter: 1 },
+                    { hanzi: "中秋节", pinyin: "Zhōngqiūjié", malay: "Perayaan Pesta Bulan", chapter: 1 },
+                    { hanzi: "开斋节", pinyin: "Kāizhāijié", malay: "Hari Raya Aidilfitri", chapter: 1 },
+                    { hanzi: "哈芝节", pinyin: "Hāzhījié", malay: "Hari Raya Haji", chapter: 1 },
+                    { hanzi: "回历新年", pinyin: "Huílì Xīnnián", malay: "Awal Muharram", chapter: 1 },
+                    { hanzi: "屠妖节", pinyin: "Túyāojié", malay: "Deepavali", chapter: 1 },
+                    { hanzi: "大宝森节", pinyin: "Dàbǎosēnjié", malay: "Thaipusam", chapter: 1 },
+                    { hanzi: "丰收节", pinyin: "Fēngshōujié", malay: "Pesta Menuai", chapter: 1 },
+                    { hanzi: "达雅节", pinyin: "Dáyǎjié", malay: "Hari Gawai Dayak", chapter: 1 },
+                    { hanzi: "劳动节", pinyin: "Láodòngjié", malay: "Hari Pekerja", chapter: 1 },
+                    { hanzi: "国庆日", pinyin: "Guóqìngrì", malay: "Hari Merdeka", chapter: 1 },
+                    { hanzi: "马来西亚日", pinyin: "Mǎláixīyàrì", malay: "Hari Malaysia", chapter: 1 },
+                    { hanzi: "圣诞节", pinyin: "Shèngdànjié", malay: "Hari Natal", chapter: 1 },
+                    { hanzi: "情人节", pinyin: "Qíngrénjié", malay: "Hari Valentine", chapter: 1 },
+                    { hanzi: "教师节", pinyin: "Jiàoshījié", malay: "Hari Guru", chapter: 1 },
+                    { hanzi: "母亲节", pinyin: "Mǔqīnjié", malay: "Hari Ibu", chapter: 1 },
+                    { hanzi: "父亲节", pinyin: "Fùqīnjié", malay: "Hari Ayah", chapter: 1 },
+                    
+                    // Bab 2 
+                
+                    { hanzi: "面试", pinyin: "miànshì", malay: "temu duga", chapter: 2 },
+                    { hanzi: "表格", pinyin: "biǎogé", malay: "borang", chapter: 2 },
+                    { hanzi: "填写", pinyin: "tiánxiě", malay: "mengisi", chapter: 2 },
+                    { hanzi: "完", pinyin: "wán", malay: "habis", chapter: 2 },
+                    { hanzi: "别", pinyin: "bié", malay: "jangan", chapter: 2 },
+                    { hanzi: "别的", pinyin: "bié de", malay: "yang lain", chapter: 2 },
+                    { hanzi: "部", pinyin: "bù", malay: "bahagian", chapter: 2 },
+                    { hanzi: "人事部", pinyin: "Rénshì Bù", malay: "Bahagian Sumber Manusia", chapter: 2 },
+                    { hanzi: "让", pinyin: "ràng", malay: "meminta (buat sesuatu) / izinkan; benarkan", chapter: 2 },
+                    { hanzi: "简历", pinyin: "jiǎnlì", malay: "resume", chapter: 2 },
+                    { hanzi: "毕业", pinyin: "bìyè", malay: "tamat pengajian", chapter: 2 },
+                    { hanzi: "过", pinyin: "guo", malay: "pernah", chapter: 2 },
+                    { hanzi: "兼职", pinyin: "jiānzhí", malay: "kerja sambilan", chapter: 2 },
+                    { hanzi: "经验", pinyin: "jīngyàn", malay: "pengalaman", chapter: 2 },
+                    { hanzi: "证书", pinyin: "zhèngshū", malay: "sijil", chapter: 2 },
+                    { hanzi: "商学院", pinyin: "Shāng Xuéyuàn", malay: "Kolej Perniagaan", chapter: 2 },
+                    { hanzi: "金融", pinyin: "Jīnróng", malay: "Kewangan", chapter: 2 },
+                    { hanzi: "专业 / 课程", pinyin: "zhuānyè / kèchéng", malay: "program", chapter: 2 },
+                    { hanzi: "去年", pinyin: "qùnián", malay: "tahun lepas", chapter: 2 },
+                    { hanzi: "上班", pinyin: "shàngbān", malay: "bekerja", chapter: 2 },
+                    { hanzi: "下班", pinyin: "xiàbān", malay: "habis kerja", chapter: 2 },
+                    { hanzi: "需要", pinyin: "xūyào", malay: "perlu", chapter: 2 },
+                    { hanzi: "加班", pinyin: "jiābān", malay: "kerja lebih masa", chapter: 2 },
+                    { hanzi: "出差", pinyin: "chūchāi", malay: "kerja luar daerah", chapter: 2 },
+                    { hanzi: "薪水", pinyin: "xīnshuǐ", malay: "gaji", chapter: 2 },
+                    { hanzi: "千", pinyin: "qiān", malay: "ribu", chapter: 2 },
+                    { hanzi: "百", pinyin: "bǎi", malay: "ratus", chapter: 2 },
+
+                    // Bab 3 
+                    { hanzi: "接待员", pinyin: "jiēdàiyuán", malay: "penyambut tetamu", chapter: 3 },
+                    { hanzi: "正在", pinyin: "zhèngzài", malay: "sedang", chapter: 3 },
+                    { hanzi: "留言", pinyin: "liúyán", malay: "meninggalkan mesej", chapter: 3 },
+                    { hanzi: "回电", pinyin: "huídiàn", malay: "membalas panggilan", chapter: 3 },
+                    { hanzi: "签证", pinyin: "qiānzhèng", malay: "visa", chapter: 3 },
+                    { hanzi: "长", pinyin: "cháng", malay: "panjang", chapter: 3 },
+                    { hanzi: "慢", pinyin: "màn", malay: "lambat; perlahan", chapter: 3 },
+                    { hanzi: "可能", pinyin: "kěnéng", malay: "mungkin", chapter: 3 },
+                    { hanzi: "顾客", pinyin: "gùkè", malay: "pelanggan", chapter: 3 },
+                    { hanzi: "服务", pinyin: "fúwù", malay: "perkhidmatan", chapter: 3 },
+                    { hanzi: "接", pinyin: "jiē", malay: "menjawab (telefon) / menjemput", chapter: 3 },
+                    { hanzi: "处理", pinyin: "chǔlǐ", malay: "mengendalikan; menguruskan", chapter: 3 },
+                    { hanzi: "累", pinyin: "lèi", malay: "letih, penat", chapter: 3 },
+                    { hanzi: "运动", pinyin: "yùndòng", malay: "bersenam", chapter: 3 },
+
+                    // Bab 4
+                    { hanzi: "用餐", pinyin: "yòngcān", malay: "makan", chapter: 4 },
+                    { hanzi: "饿", pinyin: "è", malay: "lapar", chapter: 4 },
+                    { hanzi: "夜市", pinyin: "yèshì", malay: "pasar malam", chapter: 4 },
+                    { hanzi: "食物", pinyin: "shíwù", malay: "makanan", chapter: 4 },
+                    { hanzi: "打包", pinyin: "dǎbāo", malay: "membungkus", chapter: 4 },
+                    { hanzi: "包", pinyin: "bāo", malay: "bungkus", chapter: 4 },
+                    { hanzi: "炒粿条", pinyin: "chǎo guǒtiáo", malay: "koey teow goreng", chapter: 4 },
+                    { hanzi: "老板", pinyin: "lǎobǎn", malay: "tauke", chapter: 4 },
+                    { hanzi: "卖", pinyin: "mài", malay: "jual", chapter: 4 },
+                    { hanzi: "最", pinyin: "zuì", malay: "paling", chapter: 4 },
+                    { hanzi: "好吃", pinyin: "hǎochī", malay: "sedap (dimakan)", chapter: 4 },
+                    { hanzi: "好喝", pinyin: "hǎohē", malay: "sedap (diminum)", chapter: 4 },
+                    { hanzi: "辣", pinyin: "là", malay: "pedas", chapter: 4 },
+                    { hanzi: "块儿", pinyin: "kuàir", malay: "keping", chapter: 4 },
+                    { hanzi: "糕点", pinyin: "gāodiǎn", malay: "kuih-muih", chapter: 4 },
+                    { hanzi: "西瓜", pinyin: "xīguā", malay: "tembikai", chapter: 4 },
+                    { hanzi: "再", pinyin: "zài", malay: "lagi", chapter: 4 },
+                    { hanzi: "冰", pinyin: "bīng", malay: "ais", chapter: 4 },
+                    { hanzi: "咖啡", pinyin: "kāfēi", malay: "kopi", chapter: 4 },
+                    { hanzi: "甜", pinyin: "tián", malay: "manis", chapter: 4 },
+                    { hanzi: "酸", pinyin: "suān", malay: "masam", chapter: 4 },
+                    { hanzi: "苦", pinyin: "kǔ", malay: "pahit", chapter: 4 },
+                    { hanzi: "咸", pinyin: "xián", malay: "masin", chapter: 4 },
+                    { hanzi: "饱", pinyin: "bǎo", malay: "kenyang", chapter: 4 },
+                    { hanzi: "实习", pinyin: "shíxí", malay: "praktikal", chapter: 4 },
+                    { hanzi: "椰浆饭", pinyin: "yējiāngfàn", malay: "nasi lemak", chapter: 4 },
+                    { hanzi: "杯", pinyin: "bēi", malay: "cawan, gelas", chapter: 4 },
+                    { hanzi: "牛奶", pinyin: "niúnǎi", malay: "susu lembu", chapter: 4 },
+                    { hanzi: "鸡蛋", pinyin: "jīdàn", malay: "telur ayam", chapter: 4 },
+                    { hanzi: "银鱼", pinyin: "yínyú", malay: "ikan bilis", chapter: 4 },
+                    { hanzi: "午餐", pinyin: "wǔcān", malay: "makan tengah hari", chapter: 4 },
+                    { hanzi: "清真", pinyin: "qīngzhēn", malay: "halal", chapter: 4 },
+                    { hanzi: "羊肉", pinyin: "yángròu", malay: "daging kambing", chapter: 4 },
+                    { hanzi: "牛肉", pinyin: "niúròu", malay: "daging lembu", chapter: 4 },
+                    { hanzi: "冬炎汤", pinyin: "dōngyán tāng", malay: "sup Tomyam", chapter: 4 },
+                    { hanzi: "同事", pinyin: "tóngshì", malay: "rakan sekerja", chapter: 4 },
+                    { hanzi: "几", pinyin: "jǐ", malay: "beberapa", chapter: 4 },
+                    { hanzi: "公斤", pinyin: "gōngjīn", malay: "kilogram", chapter: 4 },
+                    { hanzi: "条", pinyin: "tiáo", malay: "ekor (ikan)", chapter: 4 },
+                    { hanzi: "鱼", pinyin: "yú", malay: "ikan", chapter: 4 },
+                    { hanzi: "盘", pinyin: "pán", malay: "pinggan", chapter: 4 },
+                    { hanzi: "片", pinyin: "piàn", malay: "keping", chapter: 4 },
+                    { hanzi: "印度煎饼", pinyin: "Yìndù jiānbǐng", malay: "roti canai", chapter: 4 },
+                    { hanzi: "碗", pinyin: "wǎn", malay: "mangkuk", chapter: 4 },
+                    { hanzi: "鸡汤", pinyin: "jī tāng", malay: "sup ayam", chapter: 4 },
+                    { hanzi: "台", pinyin: "tái", malay: "buah (alat elektronik)", chapter: 4 },
+                    { hanzi: "早餐", pinyin: "zǎocān", malay: "sarapan pagi", chapter: 4 },
+                    { hanzi: "晚餐", pinyin: "wǎncān", malay: "makan malam", chapter: 4 },
+                    { hanzi: "夜宵", pinyin: "yèxiāo", malay: "makan lewat malam", chapter: 4 },
+
+                    // Bab 5 
+                    { hanzi: "手表", pinyin: "shǒubiǎo", malay: "jam tangan", chapter: 5 },
+                    { hanzi: "比", pinyin: "bǐ", malay: "lebih (membuat perbandingan)", chapter: 5 },
+                    { hanzi: "高大", pinyin: "gāodà", malay: "tinggi dan bersaiz besar", chapter: 5 },
+                    { hanzi: "比较", pinyin: "bǐjiào", malay: "lebih", chapter: 5 },
+                    { hanzi: "适合", pinyin: "shìhé", malay: "sesuai", chapter: 5 },
+                    { hanzi: "贵", pinyin: "guì", malay: "mahal", chapter: 5 },
+                    { hanzi: "折扣", pinyin: "zhékòu", malay: "diskaun", chapter: 5 },
+                    { hanzi: "用", pinyin: "yòng", malay: "menggunakan", chapter: 5 },
+                    { hanzi: "信用卡", pinyin: "xìnyòngkǎ", malay: "kad kredit", chapter: 5 },
+                    { hanzi: "付款", pinyin: "fùkuǎn", malay: "bayar", chapter: 5 },
+                    { hanzi: "便宜", pinyin: "piányi", malay: "murah", chapter: 5 },
+                    { hanzi: "签名", pinyin: "qiānmíng", malay: "tandatangan", chapter: 5 },
+                    { hanzi: "妻子", pinyin: "qīzi", malay: "isteri", chapter: 5 },
+                    { hanzi: "耐用", pinyin: "nàiyòng", malay: "tahan lama", chapter: 5 },
+                    { hanzi: "自己", pinyin: "zìjǐ", malay: "diri sendiri", chapter: 5 },
+                    { hanzi: "网上", pinyin: "wǎngshang", malay: "laman web", chapter: 5 },
+                    { hanzi: "评论", pinyin: "pínglùn", malay: "komen", chapter: 5 },
+                    { hanzi: "新款", pinyin: "xīnkuǎn", malay: "model baru", chapter: 5 },
+                    { hanzi: "网店", pinyin: "wǎngdiàn", malay: "kedai online", chapter: 5 },
+                    { hanzi: "现金", pinyin: "xiànjīn", malay: "tunai", chapter: 5 },
+                    { hanzi: "银行卡 / 借记卡", pinyin: "yínhángkǎ / jièjìkǎ", malay: "kad debit", chapter: 5 },
+
+                    // Bab 6 
+                    { hanzi: "酒店", pinyin: "jiǔdiàn", malay: "hotel", chapter: 6 },
+                    { hanzi: "柜台", pinyin: "guìtái", malay: "kaunter", chapter: 6 },
+                    { hanzi: "预订", pinyin: "yùdìng", malay: "tempah", chapter: 6 },
+                    { hanzi: "双人房", pinyin: "shuāngrénfáng", malay: "bilik berdua", chapter: 6 },
+                    { hanzi: "身份证", pinyin: "shēnfènzhèng", malay: "kad pengenalan", chapter: 6 },
+                    { hanzi: "订单号", pinyin: "dìngdānhào", malay: "nombor tempahan", chapter: 6 },
+                    { hanzi: "办", pinyin: "bàn", malay: "menguruskan", chapter: 6 },
+                    { hanzi: "入住", pinyin: "rùzhù", malay: "daftar masuk", chapter: 6 },
+                    { hanzi: "手续", pinyin: "shǒuxù", malay: "prosedur", chapter: 6 },
+                    { hanzi: "押金", pinyin: "yājīn", malay: "deposit", chapter: 6 },
+                    { hanzi: "房卡", pinyin: "fángkǎ", malay: "kad bilik", chapter: 6 },
+                    { hanzi: "退房", pinyin: "tuìfáng", malay: "daftar keluar", chapter: 6 },
+                    { hanzi: "行李", pinyin: "xíngli", malay: "beg bagasi", chapter: 6 },
+                    { hanzi: "门", pinyin: "mén", malay: "pintu", chapter: 6 },
+                    { hanzi: "只", pinyin: "zhǐ", malay: "hanya", chapter: 6 },
+                    { hanzi: "简单", pinyin: "jiǎndān", malay: "mudah", chapter: 6 },
+                    { hanzi: "房型", pinyin: "fángxíng", malay: "jenis bilik", chapter: 6 },
+                    { hanzi: "看到", pinyin: "kàndào", malay: "nampak", chapter: 6 },
+                    { hanzi: "它", pinyin: "tā", malay: "ia", chapter: 6 },
+                    { hanzi: "成功", pinyin: "chénggōng", malay: "berjaya", chapter: 6 },
+                    { hanzi: "发", pinyin: "fā", malay: "menghantar", chapter: 6 },
+                    { hanzi: "邮件", pinyin: "yóujiàn", malay: "emel", chapter: 6 },
+                    { hanzi: "价格", pinyin: "jiàgé", malay: "harga", chapter: 6 },
+                    { hanzi: "单人房", pinyin: "dānrénfáng", malay: "bilik perseorangan", chapter: 6 },
+                    { hanzi: "三人房", pinyin: "sānrénfáng", malay: "bilik bertiga", chapter: 6 },
+                    { hanzi: "家庭房", pinyin: "jiātíngfáng", malay: "bilik keluarga", chapter: 6 },
+                    { hanzi: "套房", pinyin: "tàofáng", malay: "suit", chapter: 6 },
+                                        
+                    
+
+                    
+                ]
+            }
+        };
+        let currentLevel = 1;
+
+        function selectLevel(lvl) {
+            currentLevel = lvl;
+            [1, 2, 3].forEach(i => {
+                const btn = document.getElementById(`btn-lvl${i}`);
+                if (i === lvl) {
+                    btn.className = "px-4 py-2 rounded-lg font-medium transition bg-white text-red-700 shadow";
+                } else {
+                    btn.className = "px-4 py-2 rounded-lg font-medium transition bg-red-800 text-white hover:bg-red-600";
+                }
+            });
+
+            const chapterSelect = document.getElementById('chapterSelect');
+            chapterSelect.innerHTML = vocabularyData[lvl].chapters.map((ch, idx) => 
+                `<option value="${idx}">${ch}</option>`
+            ).join('');
+
+            document.getElementById('searchInput').value = '';
+            updateDashboard();
+            filterVocab();
+        }
+
+        function updateDashboard() {
+            const levelData = vocabularyData[currentLevel];
+            document.getElementById('dashLevelTitle').innerText = `Mandarin ${currentLevel}`;
+            document.getElementById('dashTotalWords').innerText = levelData.words.length;
+            document.getElementById('dashTotalChapters').innerText = levelData.chapters.length - 1;
+        }
+
+        function filterVocab() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const chapterIdx = parseInt(document.getElementById('chapterSelect').value);
+            const levelData = vocabularyData[currentLevel];
+
+            let filtered = levelData.words.filter(item => {
+                const matchesChapter = (chapterIdx === 0 || item.chapter === chapterIdx);
+                const matchesSearch = item.hanzi.includes(search) || 
+                                      item.pinyin.toLowerCase().includes(search) || 
+                                      item.malay.toLowerCase().includes(search);
+                return matchesChapter && matchesSearch;
+            });
+
+            renderGrid(filtered);
+        }
+
+        function renderGrid(data) {
+            const grid = document.getElementById('vocabGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('vocabCount').innerText = data.length;
+
+            if (data.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = data.map(item => `
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-3xl font-bold text-slate-800">${item.hanzi}</span>
+                            <button onclick="speakText('${item.hanzi}')" class="text-slate-400 hover:text-red-600 transition p-1" title="Dengar Sebutan">
+                                <i class="fa-solid fa-volume-high text-lg"></i>
+                            </button>
+                        </div>
+                        <p class="text-sm font-semibold text-red-600 mb-3">${item.pinyin}</p>
+                        <div class="space-y-1 text-xs text-slate-600 border-t border-slate-100 pt-3 mb-4">
+                            <p><span class="font-semibold text-slate-400">BM:</span> ${item.malay}</p>
+                        </div>
+                    </div>
+                    <button onclick="startPronunciationCheck('${item.hanzi}', '${item.pinyin}')" class="w-full py-2 bg-red-50 hover:bg-red-100 text-red-600 font-medium rounded-lg text-xs transition flex items-center justify-center space-x-2 border border-red-200">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span>Semak Sebutan & Ton</span>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Pelayar web anda tidak menyokong fungsi sebutan suara.");
+            }
+        }
+
+        function startPronunciationCheck(targetWord, targetPinyin) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Maaf, pelayar web anda tidak menyokong fungsi pengecaman suara.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'zh-CN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 3;
+
+            const modal = document.getElementById('speechModal');
+            const targetEl = document.getElementById('speechTarget');
+            const resultEl = document.getElementById('speechResultText');
+
+            targetEl.innerText = `${targetWord} (${targetPinyin})`;
+            resultEl.innerText = "Mendengar suara anda... Sila sebut dengan betul.";
+            resultEl.className = "text-sm text-slate-500 font-medium";
+            modal.classList.remove('hidden');
+
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                let matched = false;
+                let spokenWords = [];
+
+                for (let i = 0; i < event.results[0].length; i++) {
+                    let transcript = event.results[0][i].transcript.trim().replace(/[。，！？]/g, '');
+                    spokenWords.push(transcript);
+                    if (transcript === targetWord.replace(/[。，！？]/g, '')) {
+                        matched = true;
+                        break;
+                    }
+                }
+
+                const userUtterance = spokenWords[0];
+                
+                if (matched) {
+                    const confidence = event.results[0][0].confidence;
+                    if (confidence > 0.85) {
+                        resultEl.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check"></i> Cemerlang! Sebutan & Ton Tepat ("${userUtterance}")</span>`;
+                    } else {
+                        resultEl.innerHTML = `<span class="text-amber-600 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> Amaran Ton! Sebutan dikesan ("${userUtterance}"), tetapi tonasi anda kurang tepat. Sila rujuk nada asal!</span>`;
+                    }
+                } else {
+                    resultEl.innerHTML = `<span class="text-red-600 font-bold"><i class="fa-solid fa-circle-xmark"></i> Salah! Anda sebut: "${userUtterance}". Sila cuba sebutan dan ton yang betul.</span>`;
+                }
+            };
+
+            recognition.onerror = function(event) {
+                resultEl.innerHTML = `<span class="text-red-600 font-medium">Gagal mengesan suara dengan jelas. Sila cuba lagi.</span>`;
+            };
+        }
+
+        function closeSpeechModal() {
+            document.getElementById('speechModal').classList.add('hidden');
+        }
+
+        function startModule() {
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('moduleApp').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            selectLevel(2);
+        };
+
+function startModule() {
+    document.getElementById('landingPage').classList.add('hidden');
+    document.getElementById('moduleApp').classList.remove('hidden');
+
+    selectLevel(1);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startModule() {
+    const landing = document.getElementById('landingPage');
+    if(landing) {
+        landing.style.display = 'none'; // Sembunyikan muka depan
+    }
+    document.getElementById('moduleApp').classList.remove('hidden');
+    selectLevel(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+    </script>
+</body>
+</html>
